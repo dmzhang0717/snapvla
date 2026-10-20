@@ -1,0 +1,44 @@
+# Portable evaluation configuration.
+#
+# Required environment:
+#   OPENSCENE_DATA_ROOT  Dataset root containing sensor_blobs/, metric caches and map/
+#   EVAL_CHECKPOINT      Model checkpoint for task_vlm
+#
+# Optional environment:
+#   NAVSIM_EXP_ROOT          Output root; defaults to <repo>/outputs
+#   EVAL_PYTHON              Python executable; defaults to the current interpreter
+#   AE_EVAL_CHECKPOINT       AE checkpoint for task_ae
+#   AE_EVAL_VLM_CHECKPOINT   Frozen VLM checkpoint for task_ae
+
+defaults:
+  python_bin: null
+  sensor_blobs_path: "${OPENSCENE_DATA_ROOT}/sensor_blobs/test"
+  metric_cache_path: "${OPENSCENE_DATA_ROOT}/metric_cache_v1/test"
+  worker: ray_distributed
+  cuda_visible_devices: "0,1,2,3,4,5,6,7"
+  ray_dedup_logs: "1"
+
+scripts:
+  run_pdm_score_logging: navsim/planning/script/run_pdm_score_logging.py
+
+datasets:
+  navtrain: navtrain
+  navtest: navtest
+
+agents:
+  vlm: lavida_agent_all_remove_record_with_v_acc
+
+tasks:
+  - name: task_vlm
+    pretrain_ckpt_path: null
+    script: run_pdm_score_logging
+    dataset: navtest
+    agent: vlm
+    max_new_tokens: 25
+    block_length: 25
+    step_ratio: 0.04
+    max_scenes: null
+    just_test: false
+    dry_run: false
+    other_suffix: ""
+
