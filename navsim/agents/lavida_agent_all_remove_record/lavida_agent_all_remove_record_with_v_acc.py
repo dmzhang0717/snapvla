@@ -5,7 +5,6 @@ affect PDMS scoring: the sample is marked valid=False and is excluded from
 pdm_score, serving only as a minimal safeguard against crashes.
 """
 import re
-import time
 from typing import Any, Dict, List, Optional
 import torch
 import numpy as np
@@ -404,17 +403,11 @@ class LaVidaAgent(AbstractAgent):
 
         image_sizes = [img.size for img in cam_arrays]
         response = ''
-        timing_enabled = os.environ.get(
-            "LAVIDA_GENERATION_TIMING_PRINT", "0"
-        ).lower() in {"1", "true", "yes"}
         skip_unused_kv_forward = os.environ.get(
             "LAVIDA_SKIP_UNUSED_KV_FORWARD", "1"
         ).lower() in {"1", "true", "yes"}
         try:
             with torch.no_grad():
-                if timing_enabled:
-                    torch.cuda.synchronize()
-                    t0 = time.perf_counter()
                 result = self._model.generate(
                     input_ids,
                     images=image_tensors,
@@ -432,14 +425,7 @@ class LaVidaAgent(AbstractAgent):
                     skip_unused_kv_forward=skip_unused_kv_forward,
                 )
                 cont = result[0] if isinstance(result, tuple) else result
-                if timing_enabled:
-                    torch.cuda.synchronize()
-                    generate_time_ms = (time.perf_counter() - t0) * 1000.0
-                    print(
-                        f"[TIMING] vlm_generate_total={generate_time_ms:.2f}ms | "
-                        f"skip_kv={skip_unused_kv_forward}",
-                        flush=True,
-                    )
+
             response = self._tokenizer.batch_decode(cont, skip_special_tokens=True)[0]
             response = self.maybe_convert_tokens_to_trajectory(
                 response,
