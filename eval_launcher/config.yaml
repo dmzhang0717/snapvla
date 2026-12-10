@@ -34,6 +34,7 @@ tasks:
     script: run_pdm_score_logging
     dataset: navtest
     agent: vlm
+    #  Add an extra EOS prediction to align with Lavida's original training setup.
     max_new_tokens: 25
     block_length: 25
     step_ratio: 0.04
