@@ -1,8 +1,10 @@
 # SnapVLA Evaluation Setup
 
-This document describes how to set up the environment on a Linux GPU server
-and run the NAVSIM VLM evaluation.
-Evaluation entry point: `eval_launcher/run_eval.py`.
+This anonymous GitHub repository is provided alongside our paper submission to facilitate the reproducibility of our work during the review process. We release the evaluation scripts and our RL-trained checkpoint, enabling reviewers to reproduce the corresponding results on NAVSIM v1.
+
+This document describes how to set up the environment on a Linux GPU server and run the NAVSIM VLM evaluation.
+
+**Evaluation entry point:** `eval_launcher/run_eval.py`
 
 ## 1. Requirements
 
