@@ -6,6 +6,10 @@ This document describes how to set up the environment on a Linux GPU server and 
 
 **Evaluation entry point:** `eval_launcher/run_eval.py`
 
+**RL-trained checkpoint:** `<path-to-checkpoint>`
+
+
+
 ## 1. Requirements
 
 | Item | Requirement |
