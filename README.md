@@ -6,7 +6,7 @@ This document describes how to set up the environment on a Linux GPU server and 
 
 **Evaluation entry point:** `eval_launcher/run_eval.py`
 
-**RL-trained checkpoint:** `<path-to-checkpoint>`
+**RL-trained checkpoint:** `[<path-to-checkpoint>](https://huggingface.co/snapvla-rl-91/snapvla-rl-91)`
 
 
 
